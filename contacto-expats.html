@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto – Expats Multiservices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --principal: #29235C;
+    --secundario: #B4B2CF;
+    --texto: #1D1D1D;
+    --enfasis: #EDEDED;
+    --blanco: #FFFFFF;
+    --principal-light: rgba(41,35,92,0.08);
+    --principal-mid: rgba(41,35,92,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--blanco);
+    color: var(--texto);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--enfasis);
+    padding: 0 8%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.06em; color: var(--principal);
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--principal); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.9rem;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--texto);
+    font-size: 0.85rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--principal); }
+  .nav-links a.active { color: var(--principal); font-weight: 600; }
+  .btn-nav {
+    background: var(--principal); color: white;
+    border: none; border-radius: 8px;
+    padding: 0.5rem 1.2rem; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; font-family: inherit; letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 6px;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-nav:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%; padding: 5rem 8% 4rem;
+    background: var(--blanco);
+  }
+  .hero-label {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--principal);
+    margin-bottom: 1.2rem;
+    padding: 0.28rem 0.8rem;
+    border: 1.5px solid var(--principal);
+    border-radius: 4px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 800; line-height: 1.15;
+    color: var(--principal);
+    margin-bottom: 1rem; max-width: 700px;
+  }
+  .hero p {
+    font-size: 1rem; font-weight: 400;
+    color: #555; max-width: 500px; line-height: 1.75;
+  }
+
+  /* ── CANALES ── */
+  .canales-section {
+    width: 100%; padding: 3rem 8% 4rem;
+    background: var(--enfasis);
+  }
+  .canales-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .canal-card {
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 2rem 1.8rem;
+    border: 1.5px solid transparent;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+  }
+  .canal-card:hover {
+    border-color: var(--principal);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(41,35,92,0.12);
+  }
+  .canal-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--principal-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.4rem;
+  }
+  .canal-icon svg { width: 24px; height: 24px; stroke: var(--principal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .canal-card h3 {
+    font-size: 1rem; font-weight: 700;
+    color: var(--principal); margin-bottom: 0.4rem;
+  }
+  .canal-card .canal-valor {
+    font-size: 0.9rem; font-weight: 500; color: var(--texto);
+    margin-bottom: 0.3rem;
+  }
+  .canal-card .canal-sub {
+    font-size: 0.78rem; color: #888; margin-bottom: 1.2rem;
+  }
+  .canal-cta {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.78rem; font-weight: 700;
+    color: var(--principal); letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .canal-cta svg { width: 12px; height: 12px; stroke: var(--principal); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+  .canal-card:hover .canal-cta svg { transform: translateX(3px); }
+
+  /* ── INFO EXTRA ── */
+  .info-section {
+    width: 100%; padding: 4rem 8%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .info-card {
+    background: var(--blanco);
+    border: 1.5px solid var(--enfasis);
+    border-radius: 16px; padding: 2rem 2.2rem;
+    display: flex; align-items: flex-start; gap: 1.2rem;
+  }
+  .info-card-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--principal-light); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .info-card-icon svg { width: 20px; height: 20px; stroke: var(--principal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .info-card h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secundario); margin-bottom: 0.4rem; }
+  .info-card p { font-size: 0.95rem; font-weight: 500; color: var(--texto); line-height: 1.5; }
+  .info-card span { font-size: 0.82rem; color: #888; display: block; margin-top: 0.2rem; }
+
+  /* ── FAQ ── */
+  .faq-section {
+    width: 100%; padding: 4rem 8% 5rem;
+    background: var(--enfasis);
+  }
+  .faq-header { margin-bottom: 2.5rem; }
+  .faq-header h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800; color: var(--principal); margin-bottom: 0.6rem;
+  }
+  .faq-header p { font-size: 0.95rem; color: #666; max-width: 520px; }
+
+  .faq-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  .faq-item {
+    background: var(--blanco);
+    border-radius: 14px; padding: 1.8rem 2rem;
+    border-left: 3px solid var(--principal);
+  }
+  .faq-item h4 {
+    font-size: 0.92rem; font-weight: 700;
+    color: var(--principal); margin-bottom: 0.7rem;
+  }
+  .faq-item p {
+    font-size: 0.85rem; color: #555; line-height: 1.75; font-weight: 400;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    width: 100%; padding: 4rem 8%;
+  }
+  .cta-box {
+    width: 100%;
+    background: var(--principal);
+    border-radius: 20px; padding: 3.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute; top: -60%; right: -5%;
+    width: 420px; height: 420px;
+    background: rgba(180,178,207,0.12); border-radius: 50%;
+  }
+  .cta-text { position: relative; z-index: 1; }
+  .cta-text h2 {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 800; color: white; margin-bottom: 0.5rem;
+  }
+  .cta-text p { color: rgba(255,255,255,0.7); font-size: 0.95rem; font-weight: 400; }
+  .btn-cta {
+    position: relative; z-index: 1;
+    background: white; color: var(--principal);
+    border: none; border-radius: 10px;
+    padding: 0.9rem 2.2rem;
+    font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+    white-space: nowrap; letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #110f22;
+    padding: 3.5rem 8% 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 3rem; margin-bottom: 2.5rem;
+  }
+  .footer-brand .logo { margin-bottom: 1rem; color: white; }
+  .footer-brand p { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.8; max-width: 280px; }
+  .footer-social { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
+  .social-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.12); color: white; }
+  footer h5 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; font-weight: 400; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  .footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-contact-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.55s ease forwards; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.12s; }
+  .d3 { animation-delay: 0.19s; } .d4 { animation-delay: 0.26s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .canales-grid { grid-template-columns: repeat(2, 1fr); }
+    .info-section { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .canales-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .cta-box { text-align: center; justify-content: center; padding: 2.5rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">E</div>
+    EXPATS MULTISERVICES
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#">Sobre nosotros</a></li>
+    <li><a href="#">Servicios</a></li>
+    <li><a href="#" class="active">Contacto</a></li>
+  </ul>
+  <button class="btn-nav">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Reserva cita
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="fade-up">
+    <span class="hero-label">Contacto</span>
+    <h1>Hablemos. Estamos aquí para ayudarte.</h1>
+    <p>Elige el canal que prefieras. Te respondemos en horario laboral con la mayor brevedad posible.</p>
+  </div>
+</section>
+
+<!-- CANALES -->
+<section class="canales-section">
+  <div class="canales-grid">
+
+    <a href="tel:+34621331793" class="canal-card fade-up d1">
+      <div class="canal-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.4 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.07 6.07l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <h3>Llámanos</h3>
+      <p class="canal-valor">+34 621 331 793</p>
+      <p class="canal-sub">Lun – Vier · 9:00 a 18:00</p>
+      <span class="canal-cta">Llamar ahora
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+    </a>
+
+    <a href="https://wa.me/447872067014" target="_blank" class="canal-card fade-up d2">
+      <div class="canal-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </div>
+      <h3>WhatsApp</h3>
+      <p class="canal-valor">+44 7872 067014</p>
+      <p class="canal-sub">Respuesta en el mismo día</p>
+      <span class="canal-cta">Abrir WhatsApp
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+    </a>
+
+    <a href="mailto:expatsmultiservices@gmail.com" class="canal-card fade-up d3">
+      <div class="canal-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <h3>Email</h3>
+      <p class="canal-valor">expatsmultiservices</p>
+      <p class="canal-sub">@gmail.com</p>
+      <span class="canal-cta">Enviar email
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+    </a>
+
+    <a href="#" class="canal-card fade-up d4">
+      <div class="canal-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h3>Reserva cita</h3>
+      <p class="canal-valor">Primera consulta</p>
+      <p class="canal-sub">Sin coste · Online o presencial</p>
+      <span class="canal-cta">Reservar ahora
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+    </a>
+
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info-section">
+  <div class="info-card fade-up d1">
+    <div class="info-card-icon">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <div>
+      <h4>Dirección</h4>
+      <p>Vélez-Málaga, Málaga</p>
+      <span>Atendemos en toda la Axarquía y la Costa del Sol</span>
+    </div>
+  </div>
+  <div class="info-card fade-up d2">
+    <div class="info-card-icon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </div>
+    <div>
+      <h4>Horario</h4>
+      <p>Lun – Vier · 9:00 a 18:00</p>
+      <span>En urgencias médicas respondemos con la mayor rapidez posible</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-header fade-up">
+    <h2>Preguntas frecuentes</h2>
+    <p>Resolvemos las dudas más habituales antes de tu primera consulta. Si la tuya no está aquí, escríbenos sin compromiso.</p>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item fade-up d1">
+      <h4>¿En qué idiomas atendéis?</h4>
+      <p>Atendemos con total fluidez en español y en inglés. Si tu idioma es otro, escríbenos y te indicamos si podemos ayudarte con un intérprete de confianza.</p>
+    </div>
+    <div class="faq-item fade-up d2">
+      <h4>¿Cómo son vuestras tarifas?</h4>
+      <p>Trabajamos con presupuesto cerrado siempre que el trámite lo permite. Antes de iniciar cualquier gestión recibes por escrito el alcance y el coste total, sin sorpresas posteriores.</p>
+    </div>
+    <div class="faq-item fade-up d3">
+      <h4>¿Atendéis fuera de Vélez-Málaga?</h4>
+      <p>Sí. Cubrimos toda la Axarquía (Torre del Mar, Nerja, Frigiliana, Torrox, Cómpeta...) y nos desplazamos a Málaga capital y la Costa del Sol cuando el caso lo requiere.</p>
+    </div>
+    <div class="faq-item fade-up d4">
+      <h4>¿Puedo contrataros si no resido aún en España?</h4>
+      <p>Por supuesto. Muchos clientes nos contactan antes de mudarse para preparar el NIE, abrir cuenta bancaria, buscar vivienda o planificar el empadronamiento.</p>
+    </div>
+    <div class="faq-item fade-up d1">
+      <h4>¿Cuánto tardáis en responder?</h4>
+      <p>Respondemos los mensajes en horario laboral (lunes a viernes de 9 a 18) en el mismo día. En urgencias médicas trabajamos con la mayor rapidez posible.</p>
+    </div>
+    <div class="faq-item fade-up d2">
+      <h4>¿Mis datos están protegidos?</h4>
+      <p>Sí. Tratamos toda la documentación con confidencialidad y conforme al RGPD. Solo accedemos a lo estrictamente necesario para tu gestión.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box fade-up">
+    <div class="cta-text">
+      <h2>¿Tienes un caso concreto?</h2>
+      <p>Reserva una cita y lo vemos juntos, sin compromiso.</p>
+    </div>
+    <button class="btn-cta">Reserva cita</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">E</div>
+        EXPATS MULTISERVICES
+      </a>
+      <p>Acompañamos a extranjeros y expatriados en Vélez-Málaga, la Axarquía y la Costa del Sol con una atención cercana, bilingüe y profesional.</p>
+      <div class="footer-social">
+        <div class="social-btn">f</div>
+        <div class="social-btn">in</div>
+        <div class="social-btn">ig</div>
+        <div class="social-btn">wa</div>
+      </div>
+    </div>
+    <div>
+      <h5>Navegación</h5>
+      <ul class="footer-links">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Sobre nosotros</a></li>
+        <li><a href="#">Servicios</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contacto</h5>
+      <ul class="footer-contact-list">
+        <li><span>📍</span><span>Vélez-Málaga, Málaga</span></li>
+        <li><span>🕐</span><span>Lun – Vier · 9:00 a 18:00</span></li>
+        <li><span>📞</span><span>+34 621 331 783</span></li>
+        <li><span>✉</span><span>expatsmultiservices@gmail.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 EXPATS MULTISERVICES. Todos los derechos reservados.</p>
+    <p>Hecho con cercanía en la Axarquía.</p>
+  </div>
+</footer>
+
+</body>
+</html>
